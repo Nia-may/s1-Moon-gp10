@@ -1,0 +1,43 @@
+[
+  {
+  "id": "2418784-Kopi-Cup",
+  "name": "Kopi Cup",
+  "location": "Mahallah Bilal, Block C",
+  "openHours": "12:00 pm - 10:00 pm",
+  "isOpen": true,
+  "menu": [
+    { "id": "2418784-D1", "name": "Americano Black Panther", "price": 4.5,
+          "category": "Drinks", "popular": true, "available": true, 
+          "description": "Arabic Bean Aroma" },
+    { "id": "2418784-D2", "name": "Hazelnut Honey Latte", "price": 6.5,
+          "category": "Drinks", "popular": true, "available": true, 
+          "description": "Import Bean from Rome with honey syrup" },
+    { "id": "2418784-D3", "name": "Cappuccino Assasimo", "price": 9.0,
+          "category": "Drinks", "popular": true, "available": true, 
+          "description": "Viral Cappucino with the hint of Chocolate" },
+    { "id": "2418784-D5", "name": "Mocha Muka", "price": 7.5,
+          "category": "Drinks", "popular": true, "available": true, 
+          "description": "Typical mocha with smell of coffee slap through your face" },
+
+    { "id": "2418784-P1", "name": "Caramel Mechamato Cake", "price": 8.0,
+          "category": "Pastries", "popular": true, "available": true,  
+          "description": "Soft Chocolate Cake with Caramel Syrup" },
+    { "id": "2418784-P2", "name": "Vanilla Cream Bread", "price": 5.5,
+          "category": "Pastries", "popular": true, "available": true,  
+          "description": "Japanese bread with vanilla cream" },
+    { "id": "2418784-P3", "name": "Thai Tea Sando", "price": 6.5,
+          "category": "Pastries", "popular": true, "available": true, 
+          "description": "Japanese bread with thai tea cream" },
+
+    { "id": "2418784-H1", "name": "Chicken Wrap", "price": 6.0,
+          "category": "Sandwiches", "popular": true, "available": true, 
+          "description": "Wrap with chicken, veggies, and mayo sauce" },
+    { "id": "2418784-H2", "name": "Beef Sandwich", "price": 3.5,
+          "category": "Sandwiches", "popular": true, "available": true,  
+          "description": "Sandwich with hot beef, vegies, and mayo sauce" },
+    { "id": "2418784-H3", "name": "Carbonara Samyang Wrap", "price": 7.5,
+          "category": "Sandwiches", "popular": true, "available": true, 
+          "description": "Wrap with carbonara samyang noodles, veggies, cheese, and mayo sauce" }
+  ]
+  }
+]
