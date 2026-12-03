@@ -28,6 +28,9 @@
     { "id": "2418784-P3", "name": "Thai Tea Sando", "price": 6.5,
           "category": "Pastries", "popular": true, "available": true, 
           "description": "Japanese bread with thai tea cream" },
+    { "id": "2418784-P4", "name": "Dubai Chewy Chewy", "price": 8.5,
+          "category": "Pastries", "popular": true, "available": true, 
+          "description": "Chewy marshmallow with cookies and kunafa" },
 
     { "id": "2418784-H1", "name": "Chicken Wrap", "price": 6.0,
           "category": "Sandwiches", "popular": true, "available": true, 
