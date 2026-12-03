@@ -39,5 +39,56 @@
           "category": "Sandwiches", "popular": true, "available": true, 
           "description": "Wrap with carbonara samyang noodles, veggies, cheese, and mayo sauce" }
   ]
-  }
+  },
+
+  { 
+      "id": "2413042-Sip-And-Crumb",
+      "name": "Sip and Crumb",
+      "location": "Student Mall",
+      "openHours": "08:00 am - 8:00 pm",
+      "isOpen": true,
+      "menu": [
+            { "id": "2413042-C1", "name": "Iced Spanish Latte", "price": 7.0,
+                  "category": "Drinks", "popular": true, "available": true, 
+                  "description": "Iced latte with a hint of Spanish flavor" },
+            { "id": "2413042-C2", "name": "Iced Mocha", "price": 7.5,
+                  "category": "Drinks", "popular": true, "available": true, 
+                  "description": "Iced mocha with a hint of chocolate flavor" },
+            { "id": "2413042-C3", "name": "Iced Cappuccino", "price": 5.0,
+                  "category": "Drinks", "popular": true, "available": true, 
+                  "description": "Iced cappuccino with a hint of vanilla flavor" },
+
+
+            { "id": "2413042-NC1", "name": "Chocolate Frappe", "price": 8.0,
+                  "category": "Drinks", "popular": true, "available": true, 
+                  "description": "Blended chocolate with milk and ice" },
+            { "id": "2413042-NC2", "name": "Iced Peach Tea", "price": 6.5,
+                  "category": "Drinks", "popular": true, "available": true, 
+                  "description": "Aromatic iced peach tea" },    
+            { "id": "2413042-NC3", "name": "Iced Strawberry Matcha Latte", "price": 8.50,
+                  "category": "Drinks", "popular": true, "available": true, 
+                  "description": "Matcha latte with strawberry syrup" },        
+
+
+            { "id": "2413042-P1", "name": "Chocolate Chip Muffin", "price": 4.0,
+                  "category": "Pastries", "popular": true, "available": true,  
+                  "description": "Soft muffin filled with chocolate chips" },
+            { "id": "2413042-P2", "name": "Chocolate Chip Banana Bread", "price": 5.0,
+                  "category": "Pastries", "popular": true, "available": true,  
+                  "description": "Moist banana bread with chocolate chips" },
+            { "id": "2413042-P3", "name": "Chocolate Roll", "price": 4.5,
+                  "category": "Pastries", "popular": true, "available": true,  
+                  "description": "Rolled pastries with chocolate inside" },
+
+            { "id": "2413042-F1", "name": "Tuna Cheese Sandwich", "price": 4.0,
+                  "category": "Food", "popular": true, "available": true,  
+                  "description": "Sandwich with tuna, cheese, tomato and salad" },
+            { "id": "2413042-F2", "name": "Garlic Bread", "price": 5.0,
+                  "category": "Food", "popular": true, "available": true,  
+                  "description": "5 pcs of crusty bread with garlic butter" },
+            { "id": "2413042-F3", "name": "Mushroom Soup", "price": 6.0,
+                  "category": "Food", "popular": true, "available": true,  
+                  "description": "Delicious creamysoup made with fresh mushrooms" }
+      ]
+      }
 ]
