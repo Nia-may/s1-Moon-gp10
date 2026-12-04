@@ -441,5 +441,94 @@
       "category": "Add-On", 
       "available": true }
     ]
+  },
+  {
+    "id": "2418652-Kafe-YaNa",
+    "name": "Kafe YaNa",
+    "location": "Mahallah Adawiyah, Block CF",
+    "openHours": "10.00am - 5.00pm",
+    "isOpen": true,
+    "menu": [
+      {
+        "id": "2418652-yn0",
+        "name": "Mineral Wotah Mt Convest",
+        "description": "Sky Water",
+        "price": 1.0,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2418652-yn1",
+        "name": "Mi Tarik Tertarik Sungguh Menarik",
+        "description": "Noodles, Dumplings, Chilli Oil, Chicken Slices, Spring Onion",
+        "price": 5.5,
+        "category": "Food",
+        "available": true
+      },
+      {
+        "id": "2418652-yn2",
+        "name": "Nasi Lemak Pedas Piramid",
+        "description": "Coconut Rice, Fried Chicken, Sambal, Egg, Anchovies",
+        "price": 5.0,
+        "category": "Food",
+        "available": false
+      },
+      {
+        "id": "2418652-yn3",
+        "name": "Roti Canai Power Gasing",
+        "description": "Flaky Flatbread, Curry Sauce, Condensed Milk",
+        "price": 3.5,
+        "category": "Food",
+        "available": true
+      },
+      {
+        "id": "2418652-yn4",
+        "name": "Taro Sedap BerTarong Hang Tuah",
+        "description": "Taro, Coconut Milk, Sugar",
+        "price": 7.5,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2418652-yn5",
+        "name": "Teh Tarik Menarik Hati",
+        "description": "Tea, Condensed Milk, Sugar",
+        "price": 3.0,
+        "category": "Drinks",
+        "available": false
+      },
+      {
+        "id": "2418652-yn6",
+        "name": "Teh O Ais Limau Harimau",
+        "description": "Tea, Ice, Lime",
+        "price": 2.5,
+        "category": "Drinks",
+        "available": true
+      },
+      {
+        "id": "2418652-yn7",
+        "name": "Seri Muka Bertambah Seri",
+        "description": "Pandan, Coconut Milk, Glutinous Rice, Palm Sugar",
+        "price": 0.3,
+        "category": "Kuih",
+        "available": true
+      },
+      {
+        "id": "2418652-yn8",
+        "name": "Kuih Lapis Berlapis Kasih",
+        "description": "Gelatin, Pandan, Palm Sugar",
+        "price": 0.5,
+        "category": "Kuih",
+        "available": true
+      },
+      {
+        "id": "2418652-yn9",
+        "name": "Kuih Ketayap Menutup Kelapa",
+        "description": "Rice Flour, Coconut Milk, Palm Sugar",
+        "price": 0.7,
+        "category": "Kuih",
+        "available": true
+      }
+    ]
   }
 ]
