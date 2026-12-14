@@ -1,44 +1,102 @@
 import { collection, doc, onSnapshot, query, where, serverTimestamp, writeBatch, updateDoc} 
 from 'firebase/firestore'
 import { db } from '../firebase.js'
+//Feature: Promotions — 2418784
+import { findPromo } from '../features/promotions/promoService.js'
+import { calculateDiscount } from '../features/promotions/promoUtils.js'
  
 export const STATUSES=['Received', 'Preparing', 'Ready', 'Collected']
 
 // One order per vendor in the cart, all in a single batch.
 //async: can perform asynchronous operations. (await), also can return promise
-export async function placeOrders(user, cart, details) { 
-  //parameters: They are variables that receive information when the function is called.
-  const byVendor = new Map() //Map stores information in key-value pairs, group items same vendor so one order each vendor
-  for (const line of cart) {//every line in cart
-    const lines = byVendor.get(line.item.vendorId) ?? [] //if no item of that vendor yet, [], if yes just retrieve that item
+export async function placeOrders(user, cart, details, promos = {}) {
+  const byVendor = new Map()
+
+  for (const line of cart) {
+    const lines = byVendor.get(line.item.vendorId) ?? []
+
     byVendor.set(line.item.vendorId, [...lines, line])
-    //stores the updated group back into the Map.
-    //copies the existing items into a new array, then line adds the current cart item.
   }
 
-  const batch = writeBatch(db)//create batch operation save multiple doc
-  //db: firestore database
+  const batch = writeBatch(db)
 
-  for (const [vendorId, lines] of byVendor) { //what we map earlier, want id and line (cart item)
-    const ref = doc(collection(db, 'orders')) // doc create new document reference, with reference of order collection, auto id
-    batch.set(ref, { //ref: tells Firebase what data should be stored in that document.
+  for (const [vendorId, lines] of byVendor) {
+    const ref = doc(collection(db, 'orders'))
+
+    const subtotal = Math.round(
+      lines.reduce(
+        (sum, { item, qty }) => sum + item.price * qty,
+        0
+      ) * 100
+    ) / 100
+
+    let promo = null
+
+    // Revalidate the promotion before placing the order.
+    if (promos[vendorId]) {
+      if (!navigator.onLine) {
+        throw new Error(
+          'Internet connection is required for promotional orders.'
+        )
+      }
+
+      promo = await findPromo(
+        vendorId,
+        promos[vendorId].code
+      )
+
+      if (!promo) {
+        throw new Error(
+          'Promotion is no longer available. Remove it and try again.'
+        )
+      }
+
+      if (
+        promo.discountPercent !==
+        promos[vendorId].discountPercent
+      ) {
+        throw new Error(
+          'Promotion has changed. Please apply the code again.'
+        )
+      }
+    }
+
+    const discount = calculateDiscount(subtotal, promo)
+
+    const total = Math.round(
+      Math.max(0, subtotal - discount) * 100
+    ) / 100
+
+    batch.set(ref, {
       studentUid: user.uid,
       studentName: details.name,
       mahallah: details.mahallah,
       pickupTime: details.pickupTime,
+
       vendorId,
-      vendorName: lines[0].item.vendorName, //get vendor name from first item of that vendor
-      items: lines.map(({ item, qty }) => ({ itemId: item.id, name: item.name, price: 
-item.price, qty })), //map() to transform the cart entries into a new array containing only the information we want to save
-//extract item and qty
-      total: lines.reduce((sum, { item, qty }) => sum + item.price * qty, 0),
-      //reduce processes the array and accumulates the result into one value
+      vendorName: lines[0].item.vendorName,
+
+      items: lines.map(({ item, qty }) => ({
+        itemId: item.id,
+        name: item.name,
+        price: item.price,
+        qty,
+      })),
+
+      // Promotion details
+      subtotal,
+      promoId: promo?.id ?? null,
+      promoCode: promo?.code ?? null,
+      discountPercent: promo?.discountPercent ?? 0,
+      discount,
+      total,
+
       status: 'Received',
       createdAt: serverTimestamp(),
       vendorOwnerUid: lines[0].item.vendorOwnerUid ?? null,
     })
   }
-  await batch.commit() //only if succeed return //wait until firebase confirm succeed or error first before sends all the prepared write operations to Firestore.
+  await batch.commit()
 }
 //batch.set() prepares the order documents, while batch.commit() saves them to Firestore
  

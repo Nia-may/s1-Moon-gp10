@@ -12,6 +12,10 @@ service cloud.firestore {
       return get(/databases/$(database)/documents/vendors/$(vendorId)).data.ownerUid;
     }
 
+    function shopOwner(shopId){
+      return vendorOwner(shopId);
+    }
+
     match /users/{uid} {
       allow read: if isUser(uid) || isAdmin();
       allow create: if isUser(uid) && request.resource.data.role == 'student';
@@ -31,6 +35,103 @@ service cloud.firestore {
         allow write: if isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid);
       }
     }
+    
+    // Feature: promotions (2418784)
+    function isPromoVendor(shopId) {
+      return signedIn()
+        && exists(userDoc())
+        && get(userDoc()).data.role == 'vendor'
+        && shopOwner(shopId) == request.auth.uid;
+    }
+
+    function validPromo(data) {
+      return data.keys().hasAll([
+          'shopId', 'ownerUid', 'code',
+          'discountPercent', 'active', 'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'shopId', 'ownerUid', 'code',
+          'discountPercent', 'active', 'createdAt'
+        ])
+        && data.shopId is string
+        && data.ownerUid is string
+        && data.code is string
+        && data.code.matches('^[A-Z0-9]{3,20}$')
+        && data.discountPercent is number
+        && data.discountPercent >= 1
+        && data.discountPercent <= 100
+        && data.active is bool
+        && data.createdAt is timestamp;
+    }
+
+    match /promos/{promoId} {
+
+      // Students and vendors can read promotions
+      allow read: if signedIn();
+
+      // Vendors can create promotions for their own shop
+      allow create: if validPromo(request.resource.data)
+        && isPromoVendor(request.resource.data.shopId)
+        && request.resource.data.ownerUid == request.auth.uid
+        && request.resource.data.createdAt == request.time
+        && promoId == request.resource.data.shopId
+          + '_' + request.resource.data.code;
+
+      // Vendors can update their own promotions
+      allow update: if isPromoVendor(resource.data.shopId)
+        && resource.data.ownerUid == request.auth.uid
+        && validPromo(request.resource.data)
+        && request.resource.data.diff(resource.data)
+          .affectedKeys().hasOnly([
+            'discountPercent', 'active'
+          ]);
+
+      // Vendors can delete their own promotions
+      allow delete: if isPromoVendor(resource.data.shopId)
+        && resource.data.ownerUid == request.auth.uid;
+    }
+
+    // Feature: promotions · owner 2418784
+    function validOrderPromo(data) {
+      return data.subtotal is number
+        && data.subtotal >= 0
+        && data.discount is number
+        && data.discount >= 0
+        && data.discount <= data.subtotal
+        && data.total is number
+        && data.total >= 0
+        && math.abs(
+          data.total - (data.subtotal - data.discount)
+        ) < 0.005
+        && (
+          (
+            data.promoId == null
+            && data.promoCode == null
+            && data.discountPercent == 0
+            && data.discount == 0
+          )
+          ||
+          (
+            data.promoId is string
+            && validAppliedPromo(data)
+          )
+        );
+    }
+
+    function validAppliedPromo(data) {
+      let promo = get(
+        /databases/$(database)/documents/promos/$(data.promoId)
+      ).data;
+
+      return promo.active == true
+        && promo.shopId == data.vendorId
+        && promo.code == data.promoCode
+        && promo.discountPercent == data.discountPercent
+        && math.abs(
+          data.discount -
+          (data.subtotal * promo.discountPercent / 100)
+        ) <= 0.0050001;
+    }
 
     match /orders/{orderId} {
       allow read: if signedIn() && (
@@ -41,9 +142,11 @@ service cloud.firestore {
 
       // TODO 4: Students can create their own orders.
       allow create: if signedIn()
-        && request.resource.data.studentUid == request.auth.uid
-        && request.resource.data.status == 'Received'
-        && request.resource.data.vendorOwnerUid == vendorOwner(request.resource.data.vendorId);
+      && request.resource.data.studentUid == request.auth.uid
+      && request.resource.data.status == 'Received'
+      && request.resource.data.vendorOwnerUid
+        == vendorOwner(request.resource.data.vendorId)
+      && validOrderPromo(request.resource.data);
 
       // TODO 5: Vendors can only move to the next order status.
       allow update: if signedIn()
@@ -68,10 +171,13 @@ service cloud.firestore {
         && request.time < resource.data.createdAt + duration.value(5, 'm');
 
       // TODO 6: Students can cancel their own Received orders within the first 5 minutes.
-      allow delete: if signedIn()
-        && resource.data.studentUid == request.auth.uid
-        && resource.data.status == 'Received'
-        && request.time < resource.data.createdAt + duration.value(5, 'm');
+        allow update: if signedIn()
+          && resource.data.studentUid == request.auth.uid
+          && resource.data.status == 'Received'
+          && request.resource.data.status == 'Cancelled'
+          && request.resource.data.diff(resource.data)
+            .affectedKeys().hasOnly(['status'])
+          && request.time < resource.data.createdAt + duration.value(5, 'm');
     }
   }
 }

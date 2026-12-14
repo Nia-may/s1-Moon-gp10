@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import PromoInput from '../features/promotions/PromoInput.jsx'
 
 const MAHALLAHS = ['Ali', 'Aminah', 'Faruq', 'Asiah', 'Bilal', 'Hafsa', 'Uthman', 'Zubair']
 
@@ -16,8 +17,17 @@ function validate(values) {
 }
 
 // A CONTROLLED form: every input's value comes from state, and every change updates state.
-function CheckoutForm({ onPlaceOrder }) {
-  const [values, setValues] = useState({ name: '', mahallah: '', pickupTime: '' })
+function CheckoutForm({
+  onPlaceOrder,
+  defaultName = '',
+  cart,
+  promos,
+  setPromos,
+  total,
+  discount,
+  finalTotal
+}) {
+  const [values, setValues] = useState({ name: defaultName, mahallah: '', pickupTime: '' })
   const [errors, setErrors] = useState({})
 
   function handleChange(event) {
@@ -55,7 +65,38 @@ function CheckoutForm({ onPlaceOrder }) {
       <input id="pickupTime" name="pickupTime" type="time" value={values.pickupTime} onChange={handleChange} />
       {errors.pickupTime && <p className="field-error">{errors.pickupTime}</p>}
 
-      <button type="submit" className="btn">Place order</button>
+      <hr />
+
+      <PromoInput
+        cart={cart}
+        promos={promos}
+        setPromos={setPromos}
+      />
+
+      <hr />
+
+      <div className="checkout-summary">
+      <div className="summary-row">
+        <span>Subtotal</span>
+        <span>RM {total.toFixed(2)}</span>
+      </div>
+
+      {discount > 0 && (
+        <div className="summary-row discount-row">
+          <span>Promotion discount</span>
+          <span>-RM {discount.toFixed(2)}</span>
+        </div>
+      )}
+
+      <div className="summary-row summary-total">
+        <strong>Total</strong>
+        <strong>RM {finalTotal.toFixed(2)}</strong>
+      </div>
+    </div>
+
+      <button type="submit" className="btn">
+        Place order
+      </button>
     </form>
   )
 }

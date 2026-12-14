@@ -5,6 +5,9 @@ import { useNavigate } from 'react-router'
 import { useCart } from '../hooks/useCart.js'
 import CartItem from '../components/CartItem.jsx'
 import CheckoutForm from '../components/CheckoutForm.jsx'
+import {
+  calculateTotalDiscount,
+} from '../features/promotions/promoUtils.js'
 
 function CartPage() {
   const {
@@ -17,16 +20,30 @@ function CartPage() {
 
   const { user } = useAuth()
   const navigate = useNavigate()
+
   const [error, setError] = useState('')
+  const [promos, setPromos] = useState({})
+  const [placing, setPlacing] = useState(false)
+
+  const discount = calculateTotalDiscount(cart, promos)
+  const finalTotal = Math.max(0, total - discount)
 
   async function handlePlaceOrder(details) {
-    setError('') //clear previous error
+    if (placing) return
+
+    setError('')
+    setPlacing(true)
+
     try {
-      await placeOrders(user, cart, details) //create order
-      clearCart()//once create the cart will be empty
-      navigate('/orders') //go to orders page
+      await placeOrders(user, cart, details, promos)
+
+      clearCart()
+      setPromos({})
+      navigate('/orders')
     } catch (err) {
       setError(`Could not place the order: ${err.message}`)
+    } finally {
+      setPlacing(false)
     }
   }
 
@@ -54,19 +71,26 @@ function CartPage() {
         ))}
       </div>
 
-      <h3>Total: RM {total.toFixed(2)}</h3>
-
       {error && (
         <p className="field-error" role="alert">
           {error}
         </p>
       )}
 
-      <CheckoutForm
-        defaultName={user?.displayName ?? ''}
-        onPlaceOrder={handlePlaceOrder} /*This passes handlePlaceOrder to CheckoutForm through a prop called onPlaceOrder. */
-        /* When user checkout, handlePlaceOrder will handle it */
-      />
+      {placing ? (
+        <p>Placing order...</p>
+      ) : (
+        <CheckoutForm
+          defaultName={user?.displayName ?? ''}
+          onPlaceOrder={handlePlaceOrder}
+          cart={cart}
+          promos={promos}
+          setPromos={setPromos}
+          total={total}
+          discount={discount}
+          finalTotal={finalTotal}
+        />
+      )}
     </>
   )
 }
