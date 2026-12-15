@@ -33,7 +33,14 @@ service cloud.firestore {
       match /menu/{itemId} {
         allow read: if true;
         allow write: if isAdmin() || (signedIn() && vendorOwner(vendorId) == request.auth.uid);
-      }
+
+        //Feature: Ratings and Reviews · owner 2413042
+        match /reviews/{reviewId} {
+          allow read: if true;
+          allow create: if signedIn() && request.resource.data.studentUid == request.auth.uid;
+          allow update, delete: if isAdmin();
+        }
+      } 
     }
     
     // Feature: promotions (2418784)

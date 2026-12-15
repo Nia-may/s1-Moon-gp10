@@ -91,3 +91,20 @@ export async function seedDemoData(vendors) {
   }
   await batch.commit()
 }
+
+// for rate review feature
+export async function addReview(vendorId, itemId, review) {
+  const ref = doc(collection(db, 'vendors', vendorId, 'menu', itemId, 'reviews'))
+  await setDoc(ref, {
+    ...review,
+    createdAt: serverTimestamp()
+  })
+}
+
+export function subscribeToReviews(vendorId, itemId, onData, onError) {
+  return onSnapshot(
+    collection(db, 'vendors', vendorId, 'menu', itemId, 'reviews'),
+    (snapshot) => onData(snapshot.docs.map((d) => ({ id: d.id, ...d.data() }))),
+    onError
+  )
+}
