@@ -2,6 +2,7 @@ import { Link } from 'react-router'
 import { useMyOrders } from '../hooks/useMyOrders.js'
 import OrderActions from '../components/OrdersActions.jsx'
 import OrderStatus from '../components/OrderStatus.jsx' 
+import ReviewForm from '../features/rateReview/ReviewForm.jsx'
 
 function OrdersPage() {
   const { orders, loading, error } = useMyOrders()
@@ -39,6 +40,18 @@ function OrdersPage() {
             <p className="price">RM {order.total.toFixed(2)}</p>
             <OrderStatus status={order.status} />
             {order.status === 'Received' && <OrderActions order={order} />}
+
+            {/* SHOW REVIEW FORM ONLY WHEN COLLECTED */}
+            {order.status === 'Collected' && (
+              <div style={{ marginTop: '1rem', borderTop: '1px solid #ccc', paddingTop: '1rem' }}>
+                <h4>Order collected! Leave a review for {order.vendorName}</h4>
+                {/* Use the first item in the order as the itemId, or let the student choose */}
+                <ReviewForm
+                  vendorId={order.vendorId}
+                  itemId={order.items[0]?.itemId}
+                />
+              </div>
+            )}
           </li>
         ))}
       </ul>

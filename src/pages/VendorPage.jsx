@@ -8,19 +8,8 @@ function VendorPage() {
   const { vendor, menu, loading, error } = useVendor(id)
 
   if (loading) return <Loading />
-
-  if (error) return (
-    <ErrorMessage
-      message={error}
-      onRetry={() => window.location.reload()}
-    />
-  )
-
-  if (!vendor) return (
-    <p>
-      Vendor not found. <Link to="/">Back to vendors</Link>
-    </p>
-  )
+  if (error) return <ErrorMessage message={error} onRetry={() => window.location.reload()} />
+  if (!vendor) return <p>Vendor not found. <Link to="/">Back to vendors</Link></p>
 
   // Each cart line must know its vendor.
   const items = menu.map((item) => ({
@@ -32,13 +21,10 @@ function VendorPage() {
   return (
     <section>
       <p><Link to="/">← All vendors</Link></p>
-
       <h2 className="section-title">{vendor.name}</h2>
-
-      <p className="muted">
-        {vendor.location} · {vendor.openHours}
-      </p>
-
+      <p className="muted">{vendor.location} · {vendor.openHours}</p>
+      
+      {/* MenuList handles showing the stars on each item */}
       <MenuList items={items} />
     </section>
   )
