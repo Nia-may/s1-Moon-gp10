@@ -16,6 +16,25 @@ function PromoManager({ shopId, ownerUid }) {
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
   const [loading, setLoading] = useState(false)
+  const [isOnline, setIsOnline] = useState(navigator.onLine)
+
+  useEffect(() => {
+    function handleOnline() {
+      setIsOnline(true)
+    }
+
+    function handleOffline() {
+      setIsOnline(false)
+    }
+
+    window.addEventListener('online', handleOnline)
+    window.addEventListener('offline', handleOffline)
+
+    return () => {
+      window.removeEventListener('online', handleOnline)
+      window.removeEventListener('offline', handleOffline)
+    }
+  }, [])
 
   useEffect(() => {
     return subscribeToPromos(
@@ -98,6 +117,13 @@ function PromoManager({ shopId, ownerUid }) {
   return (
     <section className="card promo-manager">
       <h3>Manage Promotions</h3>
+      {!isOnline && (
+        <p className="promo-offline" role="status">
+          You are currently offline.
+          Previously loaded promotions may not be updated.
+          Connect to the internet to manage promotions.
+        </p>
+      )}
 
       <form className="form" onSubmit={handleCreate}>
         <div className="promo-form-grid">
@@ -138,7 +164,7 @@ function PromoManager({ shopId, ownerUid }) {
         <button
           type="submit"
           className="btn"
-          disabled={loading}
+          disabled={loading || !isOnline}
         >
           {loading ? 'Creating...' : 'Create Promotion'}
         </button>
@@ -182,6 +208,7 @@ function PromoManager({ shopId, ownerUid }) {
                 type="button"
                 className="promo-toggle-btn"
                 onClick={() => handleToggle(promo)}
+                disabled={loading || !isOnline}
               >
                 {promo.active ? 'Deactivate' : 'Activate'}
               </button>
@@ -190,6 +217,7 @@ function PromoManager({ shopId, ownerUid }) {
                 type="button"
                 className="promo-delete-btn"
                 onClick={() => handleDelete(promo.id)}
+                disabled={loading || !isOnline}
               >
                 Delete
               </button>
