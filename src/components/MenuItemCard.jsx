@@ -1,4 +1,5 @@
 import { formatStars } from '../features/rateReview/ratingUtils.js'
+import {memo} from 'react'
 
 function MenuItemCard({ item, onAdd, averageRating, reviewCount }) {
   return (
@@ -22,4 +23,4 @@ function MenuItemCard({ item, onAdd, averageRating, reviewCount }) {
   )
 }
 
-export default MenuItemCard
+export default memo(MenuItemCard)
