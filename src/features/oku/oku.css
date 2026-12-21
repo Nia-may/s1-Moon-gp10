@@ -1,0 +1,118 @@
+
+/* ACCESSIBILITY SETTINGS */
+
+.oku-settings {
+  padding: 20px;
+  margin: 20px 0;
+  border: 1px solid #ccc;
+  border-radius: 12px;
+}
+
+.oku-option {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 15px 0;
+  border-bottom: 1px solid #ccc;
+}
+
+.oku-option button {
+  min-width: 80px;
+  min-height: 45px;
+  font-weight: bold;
+  border: 2px solid #222;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.oku-option button.oku-active {
+  background: #000;
+  color: #fff;
+}
+
+/* LARGE TEXT */
+
+body.oku-large-text {
+  font-size: 125% !important;
+}
+
+body.oku-large-text p,
+body.oku-large-text label,
+body.oku-large-text span,
+body.oku-large-text li {
+  font-size: 1.2em;
+}
+
+body.oku-large-text h1 {
+  font-size: 2.5em;
+}
+
+body.oku-large-text h2 {
+  font-size: 2em;
+}
+
+body.oku-large-text button {
+  font-size: 1.2em;
+}
+
+/* HIGH CONTRAST */
+
+body.oku-high-contrast {
+  background: #fff !important;
+  color: #000 !important;
+}
+
+body.oku-high-contrast main,
+body.oku-high-contrast section,
+body.oku-high-contrast .card {
+  background: #fff !important;
+  color: #000 !important;
+  border: 2px solid #000 !important;
+}
+
+body.oku-high-contrast p,
+body.oku-high-contrast h1,
+body.oku-high-contrast h2,
+body.oku-high-contrast h3,
+body.oku-high-contrast label,
+body.oku-high-contrast span {
+  color: #000 !important;
+}
+
+body.oku-high-contrast button,
+body.oku-high-contrast .btn {
+  background: #000 !important;
+  color: #fff !important;
+  border: 2px solid #000 !important;
+}
+
+body.oku-high-contrast a {
+  color: #0033cc !important;
+  text-decoration: underline !important;
+}
+
+/* REORDER BUTTON */
+
+.oku-reorder-btn {
+  width: 100%;
+  min-height: 50px;
+  padding: 10px;
+  background: #4d1e1e;
+  color: white;
+  border: 3px solid #ffffff;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.oku-reorder-btn:hover {
+  background: #d98b1e;
+}
+
+.oku-reorder-btn:focus-visible,
+.oku-option button:focus-visible {
+  outline: 4px solid #005fcc;
+  outline-offset: 3px;
+}
