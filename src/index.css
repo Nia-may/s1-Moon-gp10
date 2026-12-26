@@ -420,3 +420,13 @@ a.card:hover { border-color: var(--red-light); }
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+/* PWA v1.1 — Offline banner */
+.offline-banner {
+  margin: 0;
+  padding: 0.6rem 1.5rem;
+  background: #fff7e0;
+  color: #bb878b;
+  border-bottom: 1px solid #e0a800;
+  font-size: 0.9rem;
+}
