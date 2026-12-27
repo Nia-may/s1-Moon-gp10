@@ -11,6 +11,7 @@ import LoginPage from './pages/LoginPage.jsx'
 import RegisterPage from './pages/RegisterPage.jsx'
 import ProtectedRoute from './components/ProtectedRoute.jsx'
 import { lazy } from 'react'
+import ChatPage from './features/chat/ChatPage.jsx'
 
 import BecomeVendorPage from './pages/BecomeVendorPage.jsx'
 import RoleRoute from './components/RoleRoute.jsx'
@@ -37,8 +38,9 @@ function App() {
               <Route element={<ProtectedRoute />}>
                 <Route path="cart" element={<CartPage />} />
                 <Route path="orders" element={<OrdersPage />} />
+                <Route path="chat/:orderId" element={<ChatPage />} />
                 <Route path="become-vendor" element={<BecomeVendorPage />} />
-
+                
                 {/* Vendor-only routes */}
                 <Route element={<RoleRoute roles={['vendor']} />}>
                   <Route path="dashboard" element={<DashboardPage />} />
