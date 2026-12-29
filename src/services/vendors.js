@@ -108,3 +108,8 @@ export function subscribeToReviews(vendorId, itemId, onData, onError) {
     onError
   )
 }
+
+export async function getItemReviews(vendorId, itemId) {
+  const reviews = await getVendorReviews(vendorId)
+  return reviews.filter(r => r.itemId === itemId)
+}

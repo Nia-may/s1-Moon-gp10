@@ -1,7 +1,7 @@
 import { formatStars } from '../features/rateReview/ratingUtils.js'
-import {memo} from 'react'
+import { memo } from 'react'
 
-function MenuItemCard({ item, onAdd, averageRating, reviewCount }) {
+function MenuItemCard({ item, onAdd, averageRating, reviewCount, onViewReviews }) {
   return (
     <div className="card">
       <div className="thumb">{item.name.charAt(0)}</div>
@@ -10,11 +10,26 @@ function MenuItemCard({ item, onAdd, averageRating, reviewCount }) {
         <p className="muted">{item.description}</p>
         <p className="price">RM {Number(item.price).toFixed(2)}</p>
 
-        {/* This line uses reviewCount, so it MUST be in the props above */}
+        {/* Clickable reviews button */}
         {reviewCount > 0 && (
-          <p className="muted">
+          <button
+            type="button"
+            onClick={() => onViewReviews?.(item)}
+            style={{
+              background: 'none',
+              border: 'none',
+              padding: 0,
+              color: '#555',
+              cursor: 'pointer',
+              textDecoration: 'underline',
+              fontSize: '0.85rem',
+              textAlign: 'left',
+              marginBottom: '0.5rem',
+              display: 'block'
+            }}
+          >
             {formatStars(averageRating)} ({averageRating} · {reviewCount} reviews)
-          </p>
+          </button>
         )}
 
         <button className="btn" onClick={() => onAdd(item)}>Add to cart</button>

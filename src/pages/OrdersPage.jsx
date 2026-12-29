@@ -41,7 +41,7 @@ function OrdersPage() {
               {order.vendorName} · pickup {order.pickupTime}
             </p>
             <p className="muted">
-              {order.items.map((i) => `${i.qty}× ${i.name}`).join(",")}
+              {(order.items || []).map((i) => `${i.qty}× ${i.name}`).join(",")}
             </p>
             <p className="muted">
               Placed{" "}
@@ -64,11 +64,16 @@ function OrdersPage() {
                 }}
               >
                 <h4>Order collected! Leave a review for {order.vendorName}</h4>
-                {/* Use the first item in the order as the itemId, or let the student choose */}
-                <ReviewForm
-                  vendorId={order.vendorId}
-                  itemId={order.items[0]?.itemId}
-                />
+                
+                {(order.items || []).map((item) => (
+                  <ReviewForm
+                    key={item.itemId}
+                    vendorId={order.vendorId}
+                    itemId={item.itemId}
+                    itemName={item.name}
+                  />
+                ))}
+
                 <ReorderButton order={order} />
               </div>
             )}
