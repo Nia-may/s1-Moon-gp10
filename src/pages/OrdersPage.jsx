@@ -6,6 +6,7 @@ import ReviewForm from "../features/rateReview/ReviewForm.jsx";
 import OkuSet from "../features/oku/OkuSet.jsx";
 import { useOkuSet } from "../features/oku/useOkuSet.js";
 import ReorderButton from "../features/oku/ReorderBtn.jsx";
+import ChatButton from "../features/chat/ChatButton.jsx";
 
 function OrdersPage() {
   const { enabled: okuEnabled } = useOkuSet();
@@ -50,6 +51,7 @@ function OrdersPage() {
             </p>
             <p className="price">RM {order.total.toFixed(2)}</p>
             <OrderStatus status={order.status} />
+            <ChatButton order={order} />
             {order.status === "Received" && <OrderActions order={order} />}
 
             {/* SHOW REVIEW FORM ONLY WHEN COLLECTED */}

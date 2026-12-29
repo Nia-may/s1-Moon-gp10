@@ -1,6 +1,7 @@
 import { useSubscription } from '../hooks/useSubscription.js'
 import { subscribeToVendorOrders, updateOrderStatus, STATUSES } from 
 '../services/orders.js'
+import ChatButton from "../features/chat/ChatButton.jsx";
  
 function VendorOrders({ ownerUid }) {
   const { data: orders } = useSubscription(subscribeToVendorOrders, [ownerUid], [])
@@ -19,6 +20,7 @@ function VendorOrders({ ownerUid }) {
               <p className="tag">{order.status}</p>
               {next && <button className="btn btn-small" onClick={() => 
                 updateOrderStatus(order.id, next)}>Mark {next}</button>}
+                <ChatButton order={order} />
             </li>
           )
         })}
