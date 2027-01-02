@@ -6,6 +6,7 @@ import ReviewForm from "../features/rateReview/ReviewForm.jsx";
 import OkuSet from "../features/oku/OkuSet.jsx";
 import { useOkuSet } from "../features/oku/useOkuSet.js";
 import ReorderButton from "../features/oku/ReorderBtn.jsx";
+import ChatButton from "../features/chat/ChatButton.jsx";
 
 function OrdersPage() {
   const { enabled: okuEnabled } = useOkuSet();
@@ -40,7 +41,7 @@ function OrdersPage() {
               {order.vendorName} · pickup {order.pickupTime}
             </p>
             <p className="muted">
-              {order.items.map((i) => `${i.qty}× ${i.name}`).join(",")}
+              {(order.items || []).map((i) => `${i.qty}× ${i.name}`).join(",")}
             </p>
             <p className="muted">
               Placed{" "}
@@ -50,6 +51,7 @@ function OrdersPage() {
             </p>
             <p className="price">RM {order.total.toFixed(2)}</p>
             <OrderStatus status={order.status} />
+            <ChatButton order={order} />
             {order.status === "Received" && <OrderActions order={order} />}
 
             {/* SHOW REVIEW FORM ONLY WHEN COLLECTED */}
@@ -62,11 +64,16 @@ function OrdersPage() {
                 }}
               >
                 <h4>Order collected! Leave a review for {order.vendorName}</h4>
-                {/* Use the first item in the order as the itemId, or let the student choose */}
-                <ReviewForm
-                  vendorId={order.vendorId}
-                  itemId={order.items[0]?.itemId}
-                />
+                
+                {(order.items || []).map((item) => (
+                  <ReviewForm
+                    key={item.itemId}
+                    vendorId={order.vendorId}
+                    itemId={item.itemId}
+                    itemName={item.name}
+                  />
+                ))}
+
                 <ReorderButton order={order} />
               </div>
             )}
