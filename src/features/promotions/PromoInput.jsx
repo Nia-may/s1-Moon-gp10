@@ -1,35 +1,36 @@
 // Feature: Promotions · owner 2418784
 // Allows students to apply and remove promotion codes during checkout
-import { useState, useEffect } from 'react'
-import { findPromo } from './promoService.js'
+import { useState, useEffect } from "react";
+import { findPromo } from "./promoService.js";
+import { usePromoData } from "./usePromoData.js";
 
 // Student promotion code input
 function PromoInput({ cart, promos, setPromos }) {
-  const [shopId, setShopId] = useState('')
-  const [code, setCode] = useState('')
-  const [error, setError] = useState('')
-  const [loading, setLoading] = useState(false)
-
-  const [isOnline, setIsOnline] = useState(navigator.onLine)
+  const [shopId, setShopId] = useState("");
+  const [code, setCode] = useState("");
+  const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [isOnline, setIsOnline] = useState(navigator.onLine);
+  const { studentGuidelines } = usePromoData();
 
   useEffect(() => {
     function handleOnline() {
-      setIsOnline(true)
-      setError('')
+      setIsOnline(true);
+      setError("");
     }
 
     function handleOffline() {
-      setIsOnline(false)
+      setIsOnline(false);
     }
 
-    window.addEventListener('online', handleOnline)
-    window.addEventListener('offline', handleOffline)
+    window.addEventListener("online", handleOnline);
+    window.addEventListener("offline", handleOffline);
 
     return () => {
-      window.removeEventListener('online', handleOnline)
-      window.removeEventListener('offline', handleOffline)
-    }
-  }, [])
+      window.removeEventListener("online", handleOnline);
+      window.removeEventListener("offline", handleOffline);
+    };
+  }, []);
 
   const shops = [
     ...new Map(
@@ -39,59 +40,73 @@ function PromoInput({ cart, promos, setPromos }) {
           id: item.vendorId,
           name: item.vendorName,
         },
-      ])
+      ]),
     ).values(),
-  ]
+  ];
 
   async function handleApply() {
-    setError('')
+    setError("");
 
     if (!shopId || !code.trim()) {
-      setError('Select a shop and enter a promotion code.')
-      return
+      setError("Select a shop and enter a promotion code.");
+      return;
     }
 
     if (!navigator.onLine) {
-      setError('You must be online to validate a promotion.')
-      return
+      setError("You must be online to validate a promotion.");
+      return;
     }
 
-    setLoading(true)
+    setLoading(true);
 
     try {
-      const promo = await findPromo(shopId, code)
+      const promo = await findPromo(shopId, code);
 
       if (!promo) {
-        setError('Invalid or inactive promotion code.')
-        return
+        setError("Invalid or inactive promotion code.");
+        return;
       }
 
       setPromos((prev) => ({
         ...prev,
         [shopId]: promo,
-      }))
+      }));
 
-      setCode('')
+      setCode("");
     } catch (err) {
-      setError(`Could not validate promotion: ${err.message}`)
+      setError(`Could not validate promotion: ${err.message}`);
     } finally {
-      setLoading(false)
+      setLoading(false);
     }
   }
 
   function handleRemove(id) {
     setPromos((prev) => {
-      const updated = { ...prev }
-      delete updated[id]
-      return updated
-    })
+      const updated = { ...prev };
+      delete updated[id];
+      return updated;
+    });
 
-    setError('')
+    setError("");
   }
 
   return (
     <section className="form">
       <h3>Promotion Codes</h3>
+
+      {/* Student guidelines from cached JSON */}
+      {studentGuidelines.length > 0 && ( 
+        <details className="promo-guidelines"> {/*	details creates a collapsible content section.*/}
+          <summary>Promotion Guidelines</summary> {/*summary provide clickable heading*/}
+          {/*. length > 0: Hides the section if the JSON data is unavailable. */}
+
+          <ul> {/*	. map() displays guidelines retrieved from JSON. */}
+            {studentGuidelines.map((guideline) => ( 
+              <li key={guideline}>{guideline}</li>
+            ))}
+          </ul>
+        </details>
+      )}
 
       <label htmlFor="promoShop">Select shop</label>
 
@@ -113,8 +128,8 @@ function PromoInput({ cart, promos, setPromos }) {
 
       {!isOnline && (
         <p className="promo-offline" role="status">
-          You are currently offline.
-          Connect to the internet to apply a promotion.
+          You are currently offline. Connect to the internet to apply a
+          promotion.
         </p>
       )}
 
@@ -132,7 +147,7 @@ function PromoInput({ cart, promos, setPromos }) {
           onClick={handleApply}
           disabled={loading || !isOnline}
         >
-          {loading ? 'Checking...' : 'Apply'}
+          {loading ? "Checking..." : "Apply"}
         </button>
       </div>
 
@@ -143,9 +158,9 @@ function PromoInput({ cart, promos, setPromos }) {
       )}
 
       {shops.map((shop) => {
-        const promo = promos[shop.id]
+        const promo = promos[shop.id];
 
-        if (!promo) return null
+        if (!promo) return null;
 
         return (
           <div className="applied-promo" key={shop.id}>
@@ -165,10 +180,10 @@ function PromoInput({ cart, promos, setPromos }) {
               ×
             </button>
           </div>
-        )
+        );
       })}
     </section>
-  )
+  );
 }
 
-export default PromoInput
+export default PromoInput;

@@ -53,6 +53,15 @@ export default defineConfig({
         
         runtimeCaching: [
           // Feature: Promotions · owner 2418784
+          // Cache fixed promotion guidelines and discount presets
+          {
+            urlPattern: ({ url }) =>
+              url.pathname === '/data/promotions.json', //which HTTP request to intercept
+            handler: 'StaleWhileRevalidate', //Returns the cached response immediately, if available, while fetching an updated copy in the background.
+            options: {
+              cacheName: 'promotions-data',
+            },
+          },
 
           // Feature: Easy ordering (OKU) · owner 2418652
 

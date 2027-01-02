@@ -1,0 +1,14 @@
+{
+  "discountPresets": [5, 10, 15, 20, 25, 50, 75, 100],
+  "vendorGuidelines": [
+    "Use 3–20 letters or numbers for promotion codes.",
+    "Discounts must be between 1% and 100%.",
+    "Each promotion code must be unique within the shop."
+  ],
+  "studentGuidelines": [
+    "Select the shop before applying a promotion code.",
+    "Promotion codes are specific to each shop.",
+    "Only one promotion code can be applied per shop.",
+    "An internet connection is required to apply promotion codes."
+  ]
+}

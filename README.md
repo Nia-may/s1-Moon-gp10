@@ -17,3 +17,5 @@
 | /__/auth/ (Google sign-in) | Denylist | Network only | Setup lead |
 | Menu photos | menu-images | CacheFirst | Setup lead |
 | Firestore data | Firestore cache | Cached reads, queued writes | Setup lead |
+| Promotion presets and guidelines (/data/promotions.json) | promotions-data | StaleWhileRevalidate | 2418784 |
+| Promotions screen | Firestore cache | Cached reads with saved-copy indicator, promotion management and validation require internet | 2418784 |
