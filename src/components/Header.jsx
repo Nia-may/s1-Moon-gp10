@@ -31,7 +31,11 @@ function Header() {
           Cart <span className="badge">{count}</span>
         </NavLink>
 
-        {user ? (
+       {role === 'vendor' && <NavLink to="/dashboard">Dashboard</NavLink>}
+       {role === 'admin' && <NavLink to="/admin">Admin</NavLink>}
+       {role === 'student' && <NavLink to="/become-vendor">Sell food</NavLink>}
+
+       {user ? (
           <>
             <span className="user-name">Hi, {user.displayName || user.email}</span>
             <button type="button" className="link" onClick={handleLogout}>Log out</button>
@@ -39,11 +43,6 @@ function Header() {
         ) : (
           <NavLink to="/login">Log in</NavLink>
         )}
-
-       {role === 'vendor' && <NavLink to="/dashboard">Dashboard</NavLink>}
-       {role === 'admin' && <NavLink to="/admin">Admin</NavLink>}
-       {role === 'student' && <NavLink to="/become-vendor">Sell food</NavLink>}
-
 
       </nav>
     </header>
